@@ -23,8 +23,9 @@ Sushmoy learned Python and ML from these repositories (and the solved notebooks 
    https://github.com/Sushmoy-Nandi/Machine-Learning-From-Scratch
 3. **Full ML Algorithms (Linear/Logistic, Ridge/Lasso, SVM, Naive Bayes, KNN, Decision Tree, Random Forest, Boosting, PCA, K-Means, Hierarchical, DBSCAN):**
    https://github.com/Sushmoy-Nandi/Complete-Data-Science-Machine-Learning-DL-NLP-Bootcamp
-4. **Local Examples in This Repo:**
-   `Section-1-Basic-Python/`, `Section-2-Pandas-Numpy-Matplotlib/`, and `Section-3-ML-Models-and-Evaluation/`.
+4. **Solved Examples in This Course Repo:**
+   https://github.com/Sushmoy-Nandi/CSE-4155-Introduction-to-Machine-Learning-Lab
+   (Local folders when cloned: `Section-1-Basic-Python/`, `Section-2-Pandas-Numpy-Matplotlib/`, and `Section-3-ML-Models-and-Evaluation/`.)
 
 Follow the patterns documented below directly. Only inspect the external GitHub repositories if a new topic or algorithm arises that isn't covered here.
 
