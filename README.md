@@ -20,5 +20,6 @@ Complete, executed Jupyter Notebook solutions for **ML Sample Questions**, organ
 | **Task 5** | [Task-5-KNN-3D](./Section-3-ML-Models-and-Evaluation/Task-5-KNN-3D/) | [Category_3_Task_5_KNN_3D.ipynb](./Section-3-ML-Models-and-Evaluation/Task-5-KNN-3D/Category_3_Task_5_KNN_3D.ipynb) | 3D KNN Customer Response (`k = 3`, Euclidean Distance) with 3D + 2D boundary plots |
 | **Task 6** | [Task-6-Loan-Approval-Classification](./Section-3-ML-Models-and-Evaluation/Task-6-Loan-Approval-Classification/) | [Category_3_Task_6_Loan_Approval_Classification.ipynb](./Section-3-ML-Models-and-Evaluation/Task-6-Loan-Approval-Classification/Category_3_Task_6_Loan_Approval_Classification.ipynb) | End-to-end Loan Approval pipeline comparing Logistic Regression, KNN, Decision Tree, Random Forest & SVM |
 
-## Question Bank
+## Question Bank & Agent Style Rules
 - [ML Sample Questions.pdf](./ML%20Sample%20Questions.pdf)
+- [AGENTS.md](./AGENTS.md) — Workspace rule file automatically loaded by Antigravity (and other coding agents) on any device so future lab solutions follow the same simple, student-friendly coding style.
