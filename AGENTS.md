@@ -52,24 +52,29 @@ Follow the patterns documented below directly. Only inspect the external GitHub 
 
 ## 3. Machine Learning Style
 
-### A. Linear Regression from Scratch (Gradient Descent)
+### Important Rule on `scikit-learn`
+- **Default: Do NOT use `scikit-learn` (write from scratch with Python, NumPy, Pandas, and Matplotlib)** for core ML Lab algorithms such as Linear Regression (Gradient Descent), K-Means Clustering, KNN, train/test splitting, feature scaling (Z-score / Min-Max), confusion matrix, accuracy/precision/recall/F1, RMSE, and $R^2$.
+- **Only use `scikit-learn`** when a question **explicitly** mentions `scikit-learn` or asks to build and compare multiple library classifiers/pipelines (e.g., Logistic Regression, Decision Tree, Random Forest, SVM as in Task 6).
+
+### A. Linear Regression from Scratch (Gradient Descent — No `scikit-learn`)
 Follow the exact 4-function pattern practiced in `Machine-Learning-From-Scratch`:
 1. `make_prediction(X, W, b)` — computes `np.dot(X, W) + b`
 2. `compute_cost(X, y, W, b)` — computes MSE divided by `2 * m`
 3. `calculate_gradient(X, y, W, b)` — returns `dj_dw, dj_db`
 4. `gradient_descent(X, y, w_input, b_input, max_iter, alpha)` — updates `w` and `b`, tracks `cost_memo` and `iter_list`, prints periodic progress, returns `w, b, cost_memo, iter_list`
 
-Always plot **Training Cost vs. Iteration** and evaluate on the test set (`compute_cost`, `r2_score`, RMSE).
+Do train/test split (`np.random.permutation`), Z-score scaling (`(X - mean) / std` fit on train only), RMSE, and $R^2$ in pure NumPy. Always plot **Training Cost vs. Iteration** and evaluate on the test set.
 
-### B. Preprocessing & Avoiding Data Leakage
+### B. Step-by-Step Algorithms from Scratch (K-Means, KNN — No `scikit-learn`)
+- Implement Euclidean distance (`np.sqrt(np.sum((p1 - p2) ** 2))`), K-Means iterations + centroid updates + per-iteration plots, KNN neighbor sorting + majority voting, decision boundary grids (`np.meshgrid`), confusion matrix, and classification report in pure NumPy, Pandas, and Matplotlib.
+
+### C. Multi-Model Pipelines (Only When `scikit-learn` Is Explicitly Requested)
 - Separate numerical (`num_cols = X.select_dtypes(exclude='object').columns.tolist()`) and categorical (`cat_cols = X.select_dtypes(include='object').columns.tolist()`) features.
 - Drop pure ID columns (e.g., `Applicant_ID`, `CustomerID`) with a brief justification.
 - Split using `train_test_split(X, y, test_size=0.2, random_state=42)` (add `stratify=y` for classification).
 - Use `Pipeline` + `ColumnTransformer` with `SimpleImputer`, `StandardScaler`, and `OneHotEncoder(drop='first', sparse_output=False, handle_unknown='ignore')`.
 - **Always** call `fit_transform(X_train)` on train data and `transform(X_test)` only on test data.
-
-### C. Multi-Model Classification / Regression Comparison
-Use the clean dictionary-loop pattern practiced in the Bootcamp:
+- Use the clean dictionary-loop pattern practiced in the Bootcamp:
 ```python
 models = {
     "Logistic Regression": LogisticRegression(max_iter=1000, random_state=42),
@@ -79,14 +84,7 @@ models = {
     "SVM": SVC(random_state=42),
 }
 ```
-- Evaluate each model with `accuracy_score`, `precision_score`, `recall_score`, `f1_score`, `confusion_matrix`, `classification_report`, and `ConfusionMatrixDisplay`.
-- Build a summary `comparison_df` DataFrame and plot both confusion matrices and a comparison bar chart.
-- Answer all theory/interpretation questions using the **actual metrics** produced by executing the notebook.
-
-### D. Step-by-Step Algorithms (K-Means, KNN, etc.)
-- When a task specifies Euclidean distance, manual neighbor distances, or per-iteration plots, write a simple transparent NumPy loop (`np.sqrt(np.sum((p1 - p2) ** 2))`) rather than hiding the steps inside a black-box library call.
-- Cross-check predictions with `scikit-learn` (`KNeighborsClassifier`, `KMeans`) when useful.
-- For other Bootcamp algorithms (Ridge/Lasso, Naive Bayes, PCA, Hierarchical/Dendrogram, DBSCAN, AdaBoost, Gradient Boosting, GridSearchCV/RandomizedSearchCV, Elbow Method, Silhouette Score), follow standard, minimal `scikit-learn` usage.
+- Evaluate each model with `accuracy_score`, `precision_score`, `recall_score`, `f1_score`, `confusion_matrix`, `classification_report`, and `ConfusionMatrixDisplay`, build a `comparison_df` DataFrame, plot confusion matrices + comparison bar chart, and answer all theory questions using the actual metrics.
 
 ---
 
