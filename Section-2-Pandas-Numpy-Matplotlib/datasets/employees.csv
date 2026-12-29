@@ -1,0 +1,17 @@
+ID,Name,Department,Age,Salary,Joining_Date,Gender
+101,Rahim,IT,28.0,65000.0,2020-03-15,Male
+102,Karim,IT,34.0,82000.0,2018-07-01,Male
+103,Ayesha,HR,,48000.0,2021-01-10,Female
+104,Nadia,HR,29.0,55000.0,2019-11-20,Female
+105,Tanvir,Finance,41.0,78000.0,2016-05-12,Male
+106,Sadia,Finance,32.0,,2022-02-18,Female
+107,Imran,IT,26.0,58000.0,2023-06-01,Male
+108,Farhana,Marketing,30.0,52000.0,2020-09-25,Female
+109,Mahmud,Marketing,,61000.0,2019-04-14,Male
+110,Nusrat,Finance,37.0,72000.0,2017-08-30,Female
+111,Sakib,IT,31.0,90000.0,2018-01-05,Male
+112,Mitu,HR,27.0,51000.0,2022-10-12,Female
+113,Hasan,Marketing,35.0,64000.0,2019-12-01,Male
+114,Priya,Finance,45.0,88000.0,2015-03-22,Female
+115,Rafiq,IT,29.0,,2021-07-19,Male
+116,Tania,HR,33.0,60000.0,2020-06-11,Female
